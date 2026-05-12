@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Columbia University — Schedule R</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #13161d;
+  --surface2: #1a1e28;
+  --border: #252a38;
+  --accent: #c8a96e;
+  --accent2: #5b8fb9;
+  --accent3: #e05c5c;
+  --green: #6dbe8d;
+  --text: #e8e4da;
+  --text-muted: #7a7d8a;
+  --text-dim: #3e4150;
+  --tag-bg: #1a1e2a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.5;min-height:100vh}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.header{padding:40px 40px 28px;border-bottom:1px solid var(--border);background:linear-gradient(170deg,#080a0e 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.header::after{content:'990';position:absolute;right:-10px;top:-20px;font-family:'Playfair Display',serif;font-size:180px;font-weight:700;color:rgba(200,169,110,0.03);pointer-events:none;user-select:none;line-height:1}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,38px);font-weight:700;line-height:1.1;margin-bottom:6px}
+.header-sub{color:var(--text-muted);font-size:12px;font-weight:300;margin-top:4px}
+.header-pills{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pill{background:var(--tag-bg);border:1px solid var(--border);padding:3px 10px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-muted);border-radius:2px}
+.pill b{color:var(--accent)}
+
+/* ── ACTIVE FILTERS BAR ─────────────────────────────────── */
+.active-filters{display:none;padding:8px 40px;background:rgba(200,169,110,0.06);border-bottom:1px solid rgba(200,169,110,0.15);gap:8px;flex-wrap:wrap;align-items:center}
+.active-filters.visible{display:flex}
+.af-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-right:4px}
+.af-chip{background:rgba(200,169,110,0.12);border:1px solid rgba(200,169,110,0.25);color:var(--accent);padding:2px 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.af-chip:hover{background:rgba(200,169,110,0.22)}
+.af-chip .x{opacity:.6;font-size:11px}
+
+/* ── CONTROLS ───────────────────────────────────────────── */
+.controls{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.ctrl-top{padding:14px 40px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:380px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+.search-wrap input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 10px 8px 32px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;outline:none;transition:border-color .2s;border-radius:2px}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap input::placeholder{color:var(--text-dim)}
+.count-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);white-space:nowrap}
+.count-badge b{color:var(--accent)}
+.btn-reset{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:7px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--accent);color:var(--accent)}
+.btn-flag{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:7px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap}
+.btn-flag.active{border-color:var(--accent3);color:var(--accent3);background:rgba(224,92,92,0.08)}
+
+/* Part tabs */
+.part-tabs{display:flex;padding:0 40px;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surface)}
+.ptab{padding:10px 18px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;user-select:none}
+.ptab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.ptab:hover:not(.active){color:var(--text)}
+.ptab .n{display:inline-block;background:var(--tag-bg);padding:1px 5px;font-size:9px;border-radius:2px;margin-left:5px;color:var(--text-dim)}
+.ptab.active .n{background:rgba(200,169,110,0.15);color:var(--accent)}
+
+/* Field filters — shown per part */
+.field-filters{padding:10px 40px 12px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+select{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:6px 26px 6px 9px;font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0l4.5 5L9 0z' fill='%236a6d7a'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;transition:border-color .2s;border-radius:2px;min-width:130px}
+select:focus{border-color:var(--accent)}
+select option{background:#1a1e28}
+input[type=range]{accent-color:var(--accent)}
+
+/* Range filter */
+.range-wrap{display:flex;flex-direction:column;gap:3px}
+.range-inputs{display:flex;gap:6px;align-items:center}
+.range-inputs input[type=number]{width:90px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:5px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;outline:none;border-radius:2px;-moz-appearance:textfield}
+.range-inputs input[type=number]::-webkit-outer-spin-button,.range-inputs input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.range-inputs input[type=number]:focus{border-color:var(--accent)}
+.range-sep{color:var(--text-dim);font-size:11px}
+
+/* ── TABLE ──────────────────────────────────────────────── */
+.table-outer{overflow-x:auto;padding:0 0 60px}
+table{width:100%;border-collapse:collapse;min-width:800px}
+thead th{padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none;background:var(--surface)}
+thead th:hover{color:var(--text-muted)}
+thead th.sort-asc::after{content:' ↑';color:var(--accent);opacity:1}
+thead th.sort-desc::after{content:' ↓';color:var(--accent);opacity:1}
+thead th:not(.sort-asc):not(.sort-desc)::after{content:' ↕';opacity:.2}
+tbody tr{border-bottom:1px solid rgba(37,42,56,0.5);transition:background .12s}
+tbody tr:hover{background:var(--surface2)}
+tbody tr.flagged{border-left:2px solid var(--accent3)}
+tbody tr.flagged td:first-child{padding-left:12px}
+td{padding:10px 14px;vertical-align:top;font-size:12px}
+
+/* Cell styles */
+.cn{font-weight:500;color:var(--text);max-width:240px}
+.cn small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--text-muted);font-weight:300;margin-top:2px;line-height:1.4}
+.cd{color:var(--text-muted);font-size:11.5px;max-width:150px}
+.cm{font-family:'IBM Plex Mono',monospace;font-size:10px}
+.domtag{background:var(--tag-bg);border:1px solid var(--border);padding:1px 7px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-muted);border-radius:2px;display:inline-block}
+.ctrl-text{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent2)}
+.money{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--green);text-align:right;white-space:nowrap}
+.money.neg{color:var(--accent3)}
+.pct{font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:right;white-space:nowrap}
+.yn{font-family:'IBM Plex Mono',monospace;font-size:10px}
+.yn.yes{color:var(--green)}
+.yn.no{color:var(--text-dim)}
+.nil{color:var(--text-dim)}
+
+/* Badges */
+.badge{display:inline-block;padding:2px 7px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.05em;border-radius:2px;white-space:nowrap}
+.b1{background:rgba(91,143,185,.13);color:#7ab3d4;border:1px solid rgba(91,143,185,.2)}
+.b2{background:rgba(200,169,110,.12);color:var(--accent);border:1px solid rgba(200,169,110,.2)}
+.b3{background:rgba(109,190,141,.12);color:#7ec896;border:1px solid rgba(109,190,141,.2)}
+.b4{background:rgba(224,92,92,.12);color:#e88080;border:1px solid rgba(224,92,92,.2)}
+.flag-dot{display:inline-block;width:5px;height:5px;background:var(--accent3);border-radius:50%;margin-right:6px;vertical-align:middle;flex-shrink:0}
+
+/* No results */
+.no-results{padding:80px 40px;text-align:center;color:var(--text-muted)}
+.no-results .nr-icon{font-family:'Playfair Display',serif;font-size:48px;opacity:.15;margin-bottom:12px}
+.no-results p{font-family:'IBM Plex Mono',monospace;font-size:12px}
+
+mark{background:rgba(200,169,110,.22);color:var(--accent);border-radius:1px;padding:0 1px}
+
+@media(max-width:768px){.header,.ctrl-top,.field-filters,.part-tabs,.active-filters{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="eyebrow">IRS Form 990 · Schedule R · Tax Year 2023 (FY ended June 30, 2024)</div>
+  <h1>Columbia University<br>Related Organizations &amp; Partnerships</h1>
+  <div class="header-sub">The Trustees of Columbia University in the City of New York · EIN 13-5598093 · Filed 2025-05-15</div>
+  <div class="header-pills">
+    <div class="pill">Part I — Disregarded: <b id="cnt1">42</b></div>
+    <div class="pill">Part II — Tax-Exempt: <b id="cnt2">24</b></div>
+    <div class="pill">Part III — Partnerships: <b id="cnt3">12</b></div>
+    <div class="pill">Part IV — Corps &amp; Trusts: <b id="cnt4">67</b></div>
+    <div class="pill">Total: <b id="cntAll">145</b></div>
+  </div>
+</div>
+
+<!-- ACTIVE FILTERS -->
+<div class="active-filters" id="activeFilters">
+  <span class="af-label">Active:</span>
+  <div id="afChips"></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="ctrl-top">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="white" stroke-width="1.4"/><path d="M9 9l3.5 3.5" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Search name, address, EIN, activity…" oninput="applyFilters()">
+    </div>
+    <span class="count-badge" id="countBadge"><b>145</b> entities shown</span>
+    <button class="btn-flag" id="btnFlag" onclick="toggleFlag()">⚑ Flagged Only</button>
+    <button class="btn-reset" onclick="resetAll()">↺ Reset All</button>
+  </div>
+
+  <!-- Part tabs -->
+  <div class="part-tabs">
+    <div class="ptab active" data-part="all" onclick="switchPart('all')">All Parts <span class="n" id="tn_all">145</span></div>
+    <div class="ptab" data-part="1" onclick="switchPart('1')">Part I — Disregarded <span class="n" id="tn_1">42</span></div>
+    <div class="ptab" data-part="2" onclick="switchPart('2')">Part II — Tax-Exempt <span class="n" id="tn_2">24</span></div>
+    <div class="ptab" data-part="3" onclick="switchPart('3')">Part III — Partnerships <span class="n" id="tn_3">12</span></div>
+    <div class="ptab" data-part="4" onclick="switchPart('4')">Part IV — Corps &amp; Trusts <span class="n" id="tn_4">67</span></div>
+  </div>
+
+  <!-- Dynamic field filters per part -->
+  <div class="field-filters" id="fieldFilters"></div>
+</div>
+
+<!-- TABLE -->
+<div class="table-outer">
+  <table id="mainTable">
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="no-results" id="noResults" style="display:none">
+    <div class="nr-icon">◈</div>
+    <p>No entities match the current filters.</p>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────────
+const PART1 = [
+  {name:"Columbia Investment Mgmt Company LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"INVEST MGMT",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM I LLC",addr:"615 W 131st St, New York NY",ein:"13-3901851",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM II LLC",addr:"615 W 131st St, New York NY",ein:"13-3901854",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM III LLC",addr:"615 W 131st St, New York NY",ein:"13-3901855",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:367111,assets:54443424,controller:"COLUMBIA",flag:false},
+  {name:"CIM IV LLC",addr:"615 W 131st St, New York NY",ein:"13-3901856",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:1261897,assets:8688525,controller:"COLUMBIA",flag:false},
+  {name:"CIM V LLC",addr:"615 W 131st St, New York NY",ein:"13-3901861",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:1000007,controller:"COLUMBIA",flag:false},
+  {name:"CIM VI LLC",addr:"615 W 131st St, New York NY",ein:"13-3901857",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:2385,assets:31361239,controller:"COLUMBIA",flag:false},
+  {name:"CIM VII LLC",addr:"615 W 131st St, New York NY",ein:"13-3901858",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM VIII LLC",addr:"615 W 131st St, New York NY",ein:"13-3901859",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:2848531,controller:"COLUMBIA",flag:false},
+  {name:"CIM XII LLC",addr:"615 W 131st St, New York NY",ein:"13-3901864",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:36535734,assets:47310711,controller:"COLUMBIA",flag:false},
+  {name:"CIM XIII LLC",addr:"615 W 131st St, New York NY",ein:"13-3901865",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM XIV LLC",addr:"615 W 131st St, New York NY",ein:"13-3901866",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CIM XVII LLC",addr:"615 W 131st St, New York NY",ein:"14-1977498",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:1697642,controller:"COLUMBIA",flag:false},
+  {name:"CIM XVIII LLC",addr:"615 W 131st St, New York NY",ein:"14-1977500",activity:"INVEST HOLDNG",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Dynamo Brasil VI LLC",addr:"1209 Orange St, Wilmington DE",ein:"13-5598093",activity:"INVESTMENTS",domicile:"DE",totalIncome:37750437,assets:113808437,controller:"COLUMBIA",flag:true},
+  {name:"Columbia Affiliated Physicians IPA LLC",addr:"615 W 131st St, New York NY",ein:"26-2162648",activity:"PHYSICNS PRAC",domicile:"NY",totalIncome:2866327,assets:1144873,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Digital Knowledge Ventures LLC",addr:"615 W 131st St, New York NY",ein:"06-1576880",activity:"NEW MEDIA",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Hither Property LLC",addr:"615 W 131st St, New York NY",ein:"27-0201222",activity:"REAL ESTATE",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU GSAPP LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"EDUCATION",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Access Project LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTH RESCH",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Lesotho LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:259477,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Mozambique LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:1035587,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Nigeria LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Rwanda LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"MSPH South Africa LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Tanzania LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:1691844,controller:"COLUMBIA",flag:false},
+  {name:"MSPH Tajikistan LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"MSPH KG LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"HEALTHCARE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Int'l Projects LLC (Kenya)",addr:"412 Low Memorial Library, New York NY",ein:"13-5598093",activity:"EDUCATION",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Global Centers LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"EDUCATION",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Global Research Initiatives LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"EDUCATION",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU Studio LLC",addr:"615 W 131st St, New York NY",ein:"13-5598093",activity:"EDUCATION",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Affiliated Physicians Organization LLC",addr:"51 Audubon Ave, New York NY",ein:"82-1575764",activity:"PHY PRCTC GRP",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU Global North LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Worldwide LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU Global West LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU Global South LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Israel Global Center LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CU Global East LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Tel Aviv Global Center LLC",addr:"535 W 116th St, New York NY",ein:"",activity:"SH VEHICLE",domicile:"NY",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"Columbia Global Center Civil NFP Company",addr:"10 Solonos St, Athens, Greece",ein:"",activity:"EDUCATION",domicile:"GR",totalIncome:0,assets:0,controller:"COLUMBIA",flag:false},
+  {name:"CLM LLC",addr:"1209 Orange St, Wilmington DE",ein:"13-5598093",activity:"INSURANCE",domicile:"DE",totalIncome:0,assets:0,controller:"COLUMBIA",flag:true},
+];
+
+const PART2 = [
+  {name:"Columbia University Health Care Inc",addr:"615 W 131st St, New York NY",ein:"13-3948652",activity:"HEALTHCARE",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"Type 10",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Col Presbyterian Medical Center Fund Inc",addr:"630 W 168th St, New York NY",ein:"13-6162924",activity:"FUNDRAISING",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"N/A",controlled512b13:"No",flag:false},
+  {name:"Col Univ Retiree Med Life Ins Benefits Tr",addr:"615 W 131st St, New York NY",ein:"13-3800106",activity:"BENEFITS SUPP",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Columbia University Press",addr:"615 W 131st St, New York NY",ein:"13-1623968",activity:"ACADEMIC PUB",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Morningside Heights Legal Services Inc",addr:"615 W 131st St, New York NY",ein:"51-0192355",activity:"CLINICAL EDUC",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Reid Hall Inc",addr:"615 W 131st St, New York NY",ein:"13-1611126",activity:"EDU/CUL EXCH",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Association Reid Hall",addr:"4 Rue de Chevreuse, Paris, France",ein:"",activity:"EDUCATION",domicile:"FR",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"REID HALL",controlled512b13:"Yes",flag:false},
+  {name:"Columbia Global Centers I Europe (Paris)",addr:"4 Rue de Chevreuse, Paris, France",ein:"",activity:"EDUCATION",domicile:"FR",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"REID HALL",controlled512b13:"Yes",flag:false},
+  {name:"Research Collections and Pres Consortium",addr:"400 Forrestal Rd, Princeton NJ",ein:"22-3751732",activity:"LIBRARY COLL",domicile:"NJ",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"N/A",controlled512b13:"No",flag:false},
+  {name:"Center for Environment Economy & Society",addr:"2852 Broadway, New York NY",ein:"",activity:"RESEARCH",domicile:"DR",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"CIP",controlled512b13:"Yes",flag:false},
+  {name:"Center for Natl Hlth Develp in Ethiopia",addr:"Kebele 06, Addis Ababa, Ethiopia",ein:"",activity:"HEALTHCARE",domicile:"ET",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Columbia Global Center in India",addr:"Maker Chamber VI, Mumbai, India",ein:"",activity:"RESEARCH",domicile:"IN",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"CGC LLC",controlled512b13:"Yes",flag:false},
+  {name:"Columbia UK Fund Ltd",addr:"19 Norcott Rd, London, UK",ein:"",activity:"FUNDRAISING",domicile:"UK",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Columbia University Hong Kong Fund",addr:"GPO Box 5314, Hong Kong",ein:"",activity:"FUNDRAISING",domicile:"HK",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"MSPH Swaziland",addr:"615 W 131st St, New York NY",ein:"",activity:"HEALTHCARE",domicile:"WZ",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"CIP",controlled512b13:"Yes",flag:false},
+  {name:"Fundacion Columbia U Global Ctr – Chile",addr:"Av Dag Hammarskjöld 3269, Santiago, Chile",ein:"",activity:"RESEARCH",domicile:"CI",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Columbia Global Centers Initiative",addr:"4 Rue de Chevreuse, Paris, France",ein:"",activity:"RESEARCH",domicile:"FR",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Col Global Center Eastern & South Africa",addr:"PO Box 51412, Nairobi, Kenya",ein:"",activity:"RESEARCH",domicile:"KE",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"CU Middle East Research Center",addr:"5 Mohd Al Sad St, Amman, Jordan",ein:"",activity:"EDUC SUPPORT",domicile:"JO",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Center for Intl Programs Zimbabwe Trust",addr:"39 Lawson Ave, Harare, Zimbabwe",ein:"",activity:"HLTH/RESEARCH",domicile:"ZI",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"Assoc Centro Para Programas Inter Brasil",addr:"Rua Maria Eugenia 903, Rio de Janeiro, Brazil",ein:"",activity:"EDUCATION",domicile:"BR",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"GLOBAL SWW",controlled512b13:"Yes",flag:false},
+  {name:"Knight First Amendment Inst at Columbia",addr:"615 W 131st St, New York NY",ein:"81-4759386",activity:"EDU/PMT EXPR",domicile:"NY",exemptCode:"501(C)(3)",publicCharityStatus:"12A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+  {name:"CIP Nigeria Ltd/Gte",addr:"Plot 817, Jabi District, Abuja, Nigeria",ein:"",activity:"RESEARCH",domicile:"NI",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"CIP",controlled512b13:"Yes",flag:false},
+  {name:"Int'l Center for Aids Care and Treatment",addr:"10/F 8 Rockwell Bldg, Makati City, Philippines",ein:"",activity:"HEALTHCARE",domicile:"RP",exemptCode:"N/A",publicCharityStatus:"N/A",controller:"COLUMBIA",controlled512b13:"Yes",flag:false},
+];
+
+const PART3 = [
+  {name:"GCM Grosvenor Blue LP",addr:"767 Fifth Ave, New York NY",ein:"30-0773582",activity:"INVESTMENTS",domicile:"DE",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:4583629,shareAssets:6052923,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:99.042,flag:false},
+  {name:"Canaan Resource Partners Drilling Fund LP",addr:"6301 Waterford Blvd, Oklahoma City OK",ein:"36-4777388",activity:"INVESTMENTS",domicile:"OK",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:20004178,shareAssets:105041449,disproportionate:"No",vubi:-72258,generalPartner:"No",pctOwned:95.742,flag:true},
+  {name:"Star Asia Opportunity Fund III LP",addr:"PO Box 309, Grand Cayman",ein:"98-1291896",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:-298415,shareAssets:91943062,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:98.765,flag:true},
+  {name:"Calunius Litigation Risk Fund LP",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"98-0684876",activity:"INVESTMENTS",domicile:"GK",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:2614,shareAssets:7238968,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:75.888,flag:true},
+  {name:"Calunius Litigation Risk 2 LP",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"98-1162651",activity:"INVESTMENTS",domicile:"GK",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:1955,shareAssets:8577927,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:60.199,flag:true},
+  {name:"Calunius Litigation Risk 3 LP",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"98-1336667",activity:"INVESTMENTS",domicile:"GK",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:11656,shareAssets:25661054,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:64.088,flag:true},
+  {name:"CD Investors Fund LP",addr:"One Fawcett Place, Greenwich CT",ein:"84-3634568",activity:"INVESTMENTS",domicile:"CT",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:17395691,shareAssets:30261686,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:99.982,flag:false},
+  {name:"Altos Hybrid CU LLC",addr:"2882 Sand Hill Rd, Menlo Park CA",ein:"",activity:"INVESTMENTS",domicile:"CA",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:-653938,shareAssets:16171751,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:100.000,flag:false},
+  {name:"De Shaw All Cntry Gbl Val Actv Fund LLC",addr:"1166 Ave of the Americas, New York NY",ein:"92-3655208",activity:"INVESTMENTS",domicile:"DE",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:10258681,shareAssets:229749302,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:99.999,flag:true},
+  {name:"Lion Fund III-B LP",addr:"260 N Josephine St, Denver CO",ein:"93-3752071",activity:"INVESTMENTS",domicile:"DE",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:0,shareAssets:1619044,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:100.000,flag:false},
+  {name:"BLC Energy Master Fund LP",addr:"PO Box 309, Grand Cayman",ein:"98-1457115",activity:"INVESTMENTS",domicile:"CJ",controller:"BLC ENRG FUND B",predominantIncome:"EXCLUDED",shareIncome:-457287,shareAssets:8485998,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:67.800,flag:true},
+  {name:"Merit Energy Partners V LP",addr:"13727 Noel Rd, Dallas TX",ein:"75-2411038",activity:"INVESTMENTS",domicile:"TX",controller:"COLUMBIA",predominantIncome:"EXCLUDED",shareIncome:5849479,shareAssets:0,disproportionate:"No",vubi:0,generalPartner:"No",pctOwned:0,flag:true},
+];
+
+const PART4 = [
+  {name:"16 East 60th Street Corporation",addr:"615 W 131st St, New York NY",ein:"13-3675222",activity:"REAL ESTATE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"2301 12th Avenue Owners Corp",addr:"615 W 131st St, New York NY",ein:"99-1786950",activity:"REAL ESTATE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Presbyterian IPA",addr:"161 Fort Washington Ave, New York NY",ein:"13-3396165",activity:"PHYS PRACTICE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Fathom Knowledge Network Inc",addr:"615 W 131st St, New York NY",ein:"13-4054997",activity:"NEW MEDIA",domicile:"DE",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Freezer Box Inc",addr:"615 W 131st St, New York NY",ein:"99-1596696",activity:"REAL ESTATE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Morningside Inc",addr:"311 Low Memorial Library, New York NY",ein:"06-1430120",activity:"REAL ESTATE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Doctors of New Jersey",addr:"615 W 131st St, New York NY",ein:"26-4364931",activity:"HEALTHCARE",domicile:"NJ",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:6765008,shareAssets:1735594,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Beijing De Ga Int'l Consulting Ctr Ltd",addr:"Tower A Tsinghua Science Park, Beijing, China",ein:"",activity:"EDUCATION",domicile:"CH",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:0,shareAssets:426121,pctOwned:100.000,controlled512b13:"Yes",flag:true},
+  {name:"ColumbiaPatron Scotland LP",addr:"50 Lothian Rd, Edinburgh, Scotland, UK",ein:"",activity:"INVESTMENTS",domicile:"UK",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:0,shareAssets:23940,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Charitable Remainder Trusts (61 trusts)",addr:"New York NY",ein:"",activity:"N/A",domicile:"NY",controller:"COLUMBIA",entityType:"Trust",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:false},
+  {name:"Pooled Income Funds (2 funds)",addr:"New York NY",ein:"",activity:"N/A",domicile:"NY",controller:"COLUMBIA",entityType:"Trust",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:false},
+  {name:"Centers for International Programs",addr:"535 W 116th St, New York NY",ein:"13-5598093",activity:"PROGRAM SRVCS",domicile:"DE",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:475247,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Global Health Research Ctr-CE",addr:"1255 Amsterdam Ave, New York NY",ein:"",activity:"PROGRAM SRVCS",domicile:"DE",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:31988,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Associacao Columbia Global Center Brasil",addr:"Rua da Candelária 9, Rio de Janeiro, Brazil",ein:"",activity:"PROGRAM SRVCS",domicile:"BR",controller:"CGC LLC",entityType:"Foreign Corp",shareIncome:0,shareAssets:99576,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"University Women's Realty Corporation",addr:"408 Low Memorial Library, New York NY",ein:"13-2524803",activity:"REAL ESTATE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Doctors of Bergen County",addr:"615 W 131st St, New York NY",ein:"47-3568473",activity:"HEALTHCARE",domicile:"NJ",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:531920,shareAssets:681671,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Global Danismanlik ve Arastirma",addr:"Mecidiye Mah, Sariyer, Turkey",ein:"",activity:"PROGRAM SRVCS",domicile:"TU",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:1512,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Research and Consultancy Srvcs",addr:"Express Towers, Mumbai, India",ein:"",activity:"PROGRAM SRVCS",domicile:"IN",controller:"CU INT'L PRJCTS",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Radiology Inc",addr:"630 W 168th St, New York NY",ein:"",activity:"HEALTHCARE",domicile:"NY",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Columbia Doctors of Connecticut PC",addr:"630 W 168th St, New York NY",ein:"82-4894259",activity:"HEALTHCARE",domicile:"CT",controller:"COLUMBIA",entityType:"C-Corp",shareIncome:2161821,shareAssets:427220,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"BLC Energy Fund B LP",addr:"PO Box 309, Grand Cayman",ein:"98-1458232",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:2942937,shareAssets:8059016,pctOwned:83.333,controlled512b13:"Yes",flag:true},
+  {name:"Star Asia Capital Corp Ltd",addr:"89 Nexus Way, Grand Cayman",ein:"98-0525454",activity:"INVESTMENTS",domicile:"CJ",controller:"STAR ASIA III",entityType:"Foreign Corp",shareIncome:4704957,shareAssets:58260856,pctOwned:78.010,controlled512b13:"Yes",flag:true},
+  {name:"CIM (Cayman) LLC",addr:"PO Box 309 Ugland House, Grand Cayman",ein:"",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:-3028134,shareAssets:69472150,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Japan-Up Limited Partnership II",addr:"6/F MO Bldg, Shibuya-ku, Tokyo, Japan",ein:"98-1434666",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:45892149,shareAssets:155436646,pctOwned:59.380,controlled512b13:"Yes",flag:true},
+  {name:"Asarigawa Onsen Kaihatsu KK",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:true},
+  {name:"Ashwater Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Elmbridge Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 2",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:60.199,controlled512b13:"Yes",flag:false},
+  {name:"Foxley Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Frentorn Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:74.921,controlled512b13:"Yes",flag:false},
+  {name:"Inglefield Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Ingletree Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Kendelwell Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Throwbridge Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Vinehall Limited",addr:"PO 656 Trafalgar Ct, Guernsey",ein:"",activity:"INVESTMENTS",domicile:"GK",controller:"CALUNIUS 3",entityType:"Foreign Corp",shareIncome:0,shareAssets:0,pctOwned:64.088,controlled512b13:"Yes",flag:false},
+  {name:"Value The Hotel Co Ltd",addr:"555-1 Sengarita Kamiyouden Natori, Miyagi, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"STAR ASIA III",entityType:"Foreign Corp",shareIncome:3635607,shareAssets:9185017,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Columbia Global Center – Tel Aviv",addr:"33 Street, Tel Aviv, Israel",ein:"",activity:"PRGRM SRVCS",domicile:"IS",controller:"CGC LLC",entityType:"LLC",shareIncome:0,shareAssets:0,pctOwned:100.000,controlled512b13:"Yes",flag:false},
+  {name:"Harbour Litigation Invest Offshore Fund",addr:"Ugland House, Grand Cayman",ein:"98-0660716",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:158478,shareAssets:4267393,pctOwned:100.000,controlled512b13:"Yes",flag:true},
+  {name:"KK Best Western Hotels Japan",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"TRADEMARK",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:true},
+  {name:"KK Kinuura Grand Hotel",addr:"1-1-9 Tajirimachi, Hekinan, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"FINO HOTELS CO",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:true},
+  {name:"KK Koko Hotels",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:21875915,shareAssets:7801220,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Polaris Asia Co Ltd",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"HOTEL OPS AND DEV",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:207705,shareAssets:19451630,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"KK Value The Hotel Miyagi",addr:"555-1 Sengarita Kamiyouden Natori, Miyagi, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"VALUE THE HOTEL",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Philippines Service Corp",addr:"99 Urban Ave, Makati City, Philippines",ein:"",activity:"OPERATIONS AND MA",domicile:"RP",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:-33515,shareAssets:3384036,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"RPH Philippines Land Corporation",addr:"Don Juico Ave, Angeles City, Philippines",ein:"",activity:"REAL ESTATE",domicile:"RP",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:55750,shareAssets:637938,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Jinge China A Enhancement Feeder Fund",addr:"Ugland House, Grand Cayman",ein:"",activity:"INVESTMENTS",domicile:"CJ",controller:"COLUMBIA",entityType:"Foreign Corp",shareIncome:2377863,shareAssets:87491489,pctOwned:49.490,controlled512b13:"Yes",flag:true},
+  {name:"Fino Hotels Co Ltd",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:30066416,shareAssets:14556995,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"GK Tenjin Hotel Kanri",addr:"5-1-4 Toranomon, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"ISH TENJIN HOTE",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:false},
+  {name:"GK Tenjin Hotel Unei",addr:"5-1-4 Toranomon, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"ISH TENJIN HOTE",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:false},
+  {name:"GK Tenjin Oodori Unei",addr:"5-1-4 Toranomon, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"ISH TENJIN HOTE",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:false},
+  {name:"GK Tohoku Soki Fukko Shien Fund 2",addr:"5-1-4 Toranomon, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:679239,shareAssets:759639,pctOwned:71.790,controlled512b13:"Yes",flag:false},
+  {name:"GK Value The Hotel Fund",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:4165496,shareAssets:18109583,pctOwned:71.790,controlled512b13:"Yes",flag:false},
+  {name:"ISH Tenjin Hotel Kanri",addr:"5-1-4 Toranomon, Tokyo, Japan",ein:"",activity:"REAL ESTATE",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:0,shareAssets:6001,pctOwned:71.790,controlled512b13:"Yes",flag:false},
+  {name:"Polaris Holdings Co Ltd",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"HOTEL OPS AND DEV",domicile:"JA",controller:"STAR ASIA OPP I",entityType:"Foreign Corp",shareIncome:22484158,shareAssets:41366883,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Premier Resort Operations Co Ltd",addr:"1-12-3 Iwamoto-cho, Tokyo, Japan",ein:"",activity:"HOTEL OPERATION",domicile:"JA",controller:"POLARIS HOLDING",entityType:"Foreign Corp",shareIncome:null,shareAssets:null,pctOwned:null,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Global Corporation",addr:"Suite 2802 Discovery Center, Pasig City, Philippines",ein:"",activity:"FRANCHISING",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:1,shareAssets:88730,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Holdings (Philippines) Ltd",addr:"Brumby Centre, Labuan F.T.",ein:"",activity:"HOLDING COMPANY",domicile:"RP",controller:"POLARIS ASIA CO",entityType:"Foreign Corp",shareIncome:213930,shareAssets:32959379,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Binondo Corporation",addr:"251-61 Juan Luna St, Manila, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:48827,shareAssets:7877352,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Cagayan de Oro Corp",addr:"CM Recto Ave, Cagayan de Oro, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:220339,shareAssets:3225747,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Cebu Corporation",addr:"Archbishop Reyes Ave, Cebu City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:394076,shareAssets:2978278,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Davao Corporation",addr:"JP Laurel Ave, Davao City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:264303,shareAssets:4077303,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Manila Bay Corporation",addr:"Blk 341, Manila City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:960131,shareAssets:16061712,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Manila Corporation",addr:"Lot 12 Blk 32, Taguig City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"POLARIS ASIA CO",entityType:"Foreign Corp",shareIncome:247215,shareAssets:18141172,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Ortigas Corporation",addr:"Shaw Blvd, Pasig City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:73213,shareAssets:6217825,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Paranaque Corporation",addr:"Bradco Ave, Paranaque City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:585329,shareAssets:8458226,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Pasong Tamo Corp",addr:"99 Export Drive, Makati City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:265463,shareAssets:6194889,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Philippines Corp",addr:"1740 A Mabini St, Manila, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:915747,shareAssets:13151043,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+  {name:"Red Planet Hotels Quezon Corporation",addr:"100 Timog Ave, Quezon City, Philippines",ein:"",activity:"HOTEL DEVELOPMENT",domicile:"RP",controller:"RED PLANET HOLD",entityType:"Foreign Corp",shareIncome:52725,shareAssets:3104620,pctOwned:71.790,controlled512b13:"Yes",flag:true},
+];
+
+// ─────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────
+let currentPart = 'all';
+let showFlagOnly = false;
+let sortCol = -1, sortDir = 1;
+const filters = {};
+
+// ─────────────────────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────────────────────
+const nil = (v) => v===null||v===undefined||v==='';
+const fmt$ = (v) => {
+  if(nil(v)) return '<span class="nil">—</span>';
+  const n=Number(v);
+  if(isNaN(n)) return '<span class="nil">—</span>';
+  const cls = n<0?'money neg':'money';
+  const abs=Math.abs(n);
+  let s;
+  if(abs>=1e9) s=`$${(n/1e9).toFixed(2)}B`;
+  else if(abs>=1e6) s=`$${(n/1e6).toFixed(2)}M`;
+  else if(abs>=1e3) s=`$${(Math.round(n/1e3))}K`;
+  else s=`$${n.toLocaleString()}`;
+  return `<span class="${cls}">${s}</span>`;
+};
+const fmtPct = (v) => {
+  if(nil(v)||v==='') return '<span class="nil">—</span>';
+  return `<span class="pct">${Number(v).toFixed(2)}%</span>`;
+};
+const yn = (v) => {
+  if(nil(v)||v==='') return '<span class="nil">—</span>';
+  const cls = v==='Yes'?'yn yes':'yn no';
+  return `<span class="${cls}">${v}</span>`;
+};
+const domtag = (v) => `<span class="domtag">${v||'—'}</span>`;
+const ctrl = (v) => `<span class="ctrl-text">${v||'—'}</span>`;
+const hl = (text, term) => {
+  if(!term||!text) return text||'';
+  const re=new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return String(text).replace(re,'<mark>$1</mark>');
+};
+
+// Part badge
+const partBadge = (p) => {
+  const map={1:['b1','Part I'],2:['b2','Part II'],3:['b3','Part III'],4:['b4','Part IV']};
+  const [c,l]=map[p]||['b1',`Part ${p}`];
+  return `<span class="badge ${c}">${l}</span>`;
+};
+
+// ─────────────────────────────────────────────────────────────
+// COLUMN CONFIGS
+// ─────────────────────────────────────────────────────────────
+const COLS = {
+  all: [
+    {key:'name',label:'Organization Name'},
+    {key:'activity',label:'Primary Activity'},
+    {key:'domicile',label:'Domicile'},
+    {key:'controller',label:'Controlling Entity'},
+    {key:'_part',label:'Schedule'},
+    {key:'_assets',label:'EOY Assets'},
+    {key:'_income',label:'Income'},
+    {key:'_pct',label:'% Owned'},
+  ],
+  1: [
+    {key:'name',label:'Organization Name / EIN'},
+    {key:'activity',label:'Primary Activity'},
+    {key:'domicile',label:'Legal Domicile'},
+    {key:'totalIncome',label:'Total Income'},
+    {key:'assets',label:'EOY Assets'},
+    {key:'controller',label:'Direct Controlling Entity'},
+  ],
+  2: [
+    {key:'name',label:'Organization Name / EIN'},
+    {key:'activity',label:'Primary Activity'},
+    {key:'domicile',label:'Legal Domicile'},
+    {key:'exemptCode',label:'Exempt Code Section'},
+    {key:'publicCharityStatus',label:'Public Charity Status'},
+    {key:'controller',label:'Direct Controlling Entity'},
+    {key:'controlled512b13',label:'512(b)(13) Controlled?'},
+  ],
+  3: [
+    {key:'name',label:'Organization Name / EIN'},
+    {key:'activity',label:'Primary Activity'},
+    {key:'domicile',label:'Legal Domicile'},
+    {key:'controller',label:'Direct Controlling Entity'},
+    {key:'predominantIncome',label:'Predominant Income'},
+    {key:'shareIncome',label:'Share of Income'},
+    {key:'shareAssets',label:'Share of EOY Assets'},
+    {key:'disproportionate',label:'Disproport. Allocations?'},
+    {key:'vubi',label:'Code V-UBI Amount'},
+    {key:'generalPartner',label:'General/Managing Partner?'},
+    {key:'pctOwned',label:'% Ownership'},
+  ],
+  4: [
+    {key:'name',label:'Organization Name / EIN'},
+    {key:'activity',label:'Primary Activity'},
+    {key:'domicile',label:'Legal Domicile'},
+    {key:'controller',label:'Direct Controlling Entity'},
+    {key:'entityType',label:'Type of Entity'},
+    {key:'shareIncome',label:'Share of Income'},
+    {key:'shareAssets',label:'Share of EOY Assets'},
+    {key:'pctOwned',label:'% Ownership'},
+    {key:'controlled512b13',label:'512(b)(13) Controlled?'},
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// RENDER CELL
+// ─────────────────────────────────────────────────────────────
+function cellVal(row, key, term) {
+  const h = (v) => hl(String(v||''), term);
+  if(key==='name') return `<td class="cn"><span>${h(row.name)}</span>${row.ein?`<small>EIN ${h(row.ein)}</small>`:''}<small>${h(row.addr)}</small></td>`;
+  if(key==='activity') return `<td class="cd">${h(row.activity||'—')}</td>`;
+  if(key==='domicile') return `<td>${domtag(h(row.domicile))}</td>`;
+  if(key==='controller') return `<td>${ctrl(h(row.controller))}</td>`;
+  if(key==='totalIncome') return `<td>${fmt$(row.totalIncome)}</td>`;
+  if(key==='assets'||key==='shareAssets') return `<td>${fmt$(row.assets??row.shareAssets)}</td>`;
+  if(key==='shareIncome') return `<td>${fmt$(row.shareIncome)}</td>`;
+  if(key==='pctOwned'||key==='_pct') return `<td>${fmtPct(row.pctOwned)}</td>`;
+  if(key==='controlled512b13') return `<td>${yn(row.controlled512b13)}</td>`;
+  if(key==='disproportionate') return `<td>${yn(row.disproportionate)}</td>`;
+  if(key==='generalPartner') return `<td>${yn(row.generalPartner)}</td>`;
+  if(key==='vubi') return `<td>${fmt$(row.vubi)}</td>`;
+  if(key==='exemptCode') return `<td class="cm">${h(row.exemptCode||'—')}</td>`;
+  if(key==='publicCharityStatus') return `<td class="cm">${h(row.publicCharityStatus||'—')}</td>`;
+  if(key==='predominantIncome') return `<td class="cm">${h(row.predominantIncome||'—')}</td>`;
+  if(key==='entityType') return `<td class="cm">${h(row.entityType||'—')}</td>`;
+  // All-parts composite
+  if(key==='_part') return `<td>${partBadge(row._part)}</td>`;
+  if(key==='_assets') return `<td>${fmt$(row.assets??row.shareAssets)}</td>`;
+  if(key==='_income') return `<td>${fmt$(row.totalIncome??row.shareIncome)}</td>`;
+  return `<td>${h(String(row[key]??'—'))}</td>`;
+}
+
+// ─────────────────────────────────────────────────────────────
+// FIELD FILTERS CONFIG
+// ─────────────────────────────────────────────────────────────
+function buildFilterConfig(part) {
+  const base = [
+    {id:'f_activity', label:'Activity', field:'activity'},
+    {id:'f_domicile', label:'Domicile', field:'domicile'},
+    {id:'f_controller', label:'Controlling Entity', field:'controller'},
+  ];
+  if(part==='2'||part==='4') base.push({id:'f_ctrl512', label:'512(b)(13) Controlled?', field:'controlled512b13'});
+  if(part==='2') base.push({id:'f_exempt', label:'Exempt Code', field:'exemptCode'},{id:'f_pcs', label:'Public Charity Status', field:'publicCharityStatus'});
+  if(part==='3') base.push({id:'f_predInc', label:'Predominant Income', field:'predominantIncome'},{id:'f_disp', label:'Disproport. Allocations?', field:'disproportionate'},{id:'f_gp', label:'General Partner?', field:'generalPartner'});
+  if(part==='4') base.push({id:'f_entityType', label:'Entity Type', field:'entityType'});
+  return base;
+}
+
+function getRows(part) {
+  if(part==='1') return PART1.map(r=>({...r,_part:1}));
+  if(part==='2') return PART2.map(r=>({...r,_part:2}));
+  if(part==='3') return PART3.map(r=>({...r,_part:3}));
+  if(part==='4') return PART4.map(r=>({...r,_part:4}));
+  return [
+    ...PART1.map(r=>({...r,_part:1})),
+    ...PART2.map(r=>({...r,_part:2})),
+    ...PART3.map(r=>({...r,_part:3})),
+    ...PART4.map(r=>({...r,_part:4})),
+  ];
+}
+
+// ─────────────────────────────────────────────────────────────
+// RENDER FILTERS
+// ─────────────────────────────────────────────────────────────
+function renderFilters(part) {
+  const cfg = buildFilterConfig(part);
+  const rows = getRows(part==='all'?'all':part);
+  const ff = document.getElementById('fieldFilters');
+  ff.innerHTML = '';
+  // Preserve existing select values
+  cfg.forEach(({id,label,field}) => {
+    const vals = [...new Set(rows.map(r=>r[field]).filter(v=>v!=null&&v!==''))].sort();
+    const div=document.createElement('div');div.className='fg';
+    const lbl=document.createElement('div');lbl.className='fl';lbl.textContent=label;
+    const sel=document.createElement('select');sel.id=id;sel.setAttribute('data-field',field);
+    sel.innerHTML=`<option value="">All</option>`+vals.map(v=>`<option value="${v}">${v}</option>`).join('');
+    if(filters[id]) sel.value=filters[id]||'';
+    sel.onchange=()=>{filters[id]=sel.value;applyFilters();};
+    div.appendChild(lbl);div.appendChild(sel);ff.appendChild(div);
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// RENDER THEAD
+// ─────────────────────────────────────────────────────────────
+function renderThead(part) {
+  const cols = COLS[part==='all'?'all':Number(part)]||COLS.all;
+  const thead=document.getElementById('thead');
+  thead.innerHTML=`<tr>${cols.map((c,i)=>`<th onclick="sortTable(${i})" data-key="${c.key}">${c.label}</th>`).join('')}</tr>`;
+}
+
+// ─────────────────────────────────────────────────────────────
+// APPLY FILTERS & RENDER
+// ─────────────────────────────────────────────────────────────
+function applyFilters() {
+  const term = document.getElementById('searchInput').value.trim().toLowerCase();
+  let rows = getRows(currentPart);
+
+  // Flag filter
+  if(showFlagOnly) rows = rows.filter(r=>r.flag);
+
+  // Search
+  if(term) rows = rows.filter(r=>{
+    const hay = Object.values(r).filter(v=>typeof v==='string'||typeof v==='number').join(' ').toLowerCase();
+    return hay.includes(term);
+  });
+
+  // Dropdown filters
+  const ff=document.getElementById('fieldFilters');
+  ff.querySelectorAll('select').forEach(sel=>{
+    const field=sel.getAttribute('data-field');
+    const val=sel.value;
+    if(val) rows=rows.filter(r=>String(r[field]||'')=== val);
+  });
+
+  // Sort
+  if(sortCol>=0){
+    const cols=COLS[currentPart==='all'?'all':Number(currentPart)]||COLS.all;
+    const key=cols[sortCol]?.key;
+    if(key) rows.sort((a,b)=>{
+      let va=a[key]??'', vb=b[key]??'';
+      if(typeof va==='string') va=va.toLowerCase();
+      if(typeof vb==='string') vb=vb.toLowerCase();
+      return va<vb?-sortDir:va>vb?sortDir:0;
+    });
+  }
+
+  // Render tbody
+  const tbody=document.getElementById('tbody');
+  const part = currentPart==='all'?'all':Number(currentPart);
+  const cols=COLS[part]||COLS.all;
+  if(rows.length===0){
+    tbody.innerHTML='';
+    document.getElementById('noResults').style.display='block';
+    document.getElementById('mainTable').style.display='none';
+  } else {
+    document.getElementById('noResults').style.display='none';
+    document.getElementById('mainTable').style.display='table';
+    tbody.innerHTML = rows.map(r=>`
+      <tr ${r.flag?'class="flagged"':''}>
+        ${cols.map(c=>{
+          if(c.key==='name'){
+            return `<td class="cn">${r.flag?'<span class="flag-dot"></span>':''}<span>${hl(r.name,term)}</span>${r.ein?`<small>EIN ${hl(r.ein,term)}</small>`:''}<small>${hl(r.addr,term)}</small></td>`;
+          }
+          return cellVal(r,c.key,term);
+        }).join('')}
+      </tr>`).join('');
+  }
+
+  // Count badge
+  document.getElementById('countBadge').innerHTML=`<b>${rows.length}</b> entit${rows.length===1?'y':'ies'} shown`;
+
+  // Tab counts
+  updateTabCounts(term);
+
+  // Active filter chips
+  updateActiveFilters(term);
+}
+
+function updateTabCounts(term){
+  const parts=['all','1','2','3','4'];
+  parts.forEach(p=>{
+    let r=getRows(p);
+    if(showFlagOnly) r=r.filter(x=>x.flag);
+    if(term) r=r.filter(x=>Object.values(x).filter(v=>typeof v==='string'||typeof v==='number').join(' ').toLowerCase().includes(term));
+    const el=document.getElementById(`tn_${p}`);
+    if(el) el.textContent=r.length;
+  });
+}
+
+function updateActiveFilters(term){
+  const chips=[];
+  if(term) chips.push({label:`"${term}"`, clear:()=>{document.getElementById('searchInput').value='';applyFilters();}});
+  if(showFlagOnly) chips.push({label:'Flagged Only', clear:()=>{showFlagOnly=false;document.getElementById('btnFlag').classList.remove('active');applyFilters();}});
+  document.getElementById('fieldFilters').querySelectorAll('select').forEach(sel=>{
+    if(sel.value) chips.push({label:`${sel.previousElementSibling?.textContent}: ${sel.value}`, clear:()=>{sel.value='';filters[sel.id]='';applyFilters();}});
+  });
+  const af=document.getElementById('activeFilters');
+  const achips=document.getElementById('afChips');
+  if(chips.length>0){
+    af.classList.add('visible');
+    achips.innerHTML=chips.map((_,i)=>`<span class="af-chip" data-idx="${i}">${_.label} <span class="x">✕</span></span>`).join('');
+    achips.querySelectorAll('.af-chip').forEach((el,i)=>{el.onclick=()=>chips[i].clear();});
+  } else {
+    af.classList.remove('visible');
+    achips.innerHTML='';
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// INTERACTIONS
+// ─────────────────────────────────────────────────────────────
+function switchPart(p){
+  currentPart=p;
+  sortCol=-1;sortDir=1;
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.toggle('active',t.getAttribute('data-part')===p));
+  // Clear part-specific filters
+  Object.keys(filters).forEach(k=>{if(k!=='f_activity'&&k!=='f_domicile'&&k!=='f_controller')delete filters[k];});
+  renderThead(p);
+  renderFilters(p);
+  applyFilters();
+}
+
+function sortTable(col){
+  if(sortCol===col) sortDir*=-1; else{sortCol=col;sortDir=1;}
+  document.querySelectorAll('thead th').forEach((th,i)=>{
+    th.classList.toggle('sort-asc',i===col&&sortDir===1);
+    th.classList.toggle('sort-desc',i===col&&sortDir===-1);
+    if(i!==col) th.classList.remove('sort-asc','sort-desc');
+  });
+  applyFilters();
+}
+
+function toggleFlag(){
+  showFlagOnly=!showFlagOnly;
+  document.getElementById('btnFlag').classList.toggle('active',showFlagOnly);
+  applyFilters();
+}
+
+function resetAll(){
+  document.getElementById('searchInput').value='';
+  showFlagOnly=false;
+  document.getElementById('btnFlag').classList.remove('active');
+  Object.keys(filters).forEach(k=>delete filters[k]);
+  sortCol=-1;sortDir=1;
+  document.querySelectorAll('thead th').forEach(th=>th.classList.remove('sort-asc','sort-desc'));
+  document.getElementById('fieldFilters').querySelectorAll('select').forEach(s=>s.value='');
+  applyFilters();
+}
+
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
+renderThead('all');
+renderFilters('all');
+applyFilters();
+</script>
+</body>
+</html>
